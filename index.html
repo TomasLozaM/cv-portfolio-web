@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tomás Martelane - CV</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f6f9;
+            color: #1e1e2a;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            padding: 2.5rem 2.8rem;
+            transition: all 0.2s;
+        }
+
+        /* ---------- ENCABEZADO ---------- */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1e1e2a;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c3e50;
+            letter-spacing: 1px;
+            background: #eef1f5;
+            display: inline-block;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.2rem;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2.5rem;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .contact-row a {
+            color: #1e1e2a;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .contact-row a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .contact-row i {
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        /* ---------- GRID GENERAL ---------- */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem 2.5rem;
+            margin-top: 1rem;
+        }
+
+        /* ---------- COLUMNA IZQUIERDA ---------- */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section {
+            border-bottom: 1px solid #e2e6ec;
+            padding-bottom: 1.5rem;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1e1e2a;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #1e1e2a;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        /* Perfil */
+        .profile-text {
+            font-size: 0.95rem;
+            color: #2d2d3f;
+            text-align: justify;
+        }
+
+        /* Idiomas */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed #e0e4eb;
+        }
+        .lang-item:last-child {
+            border-bottom: none;
+        }
+        .lang-name {
+            font-weight: 600;
+        }
+        .lang-level {
+            font-weight: 400;
+            color: #3d4a5c;
+        }
+
+        /* Conocimientos técnicos (lista) */
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.8rem;
+            margin-top: 0.2rem;
+        }
+        .tech-tag {
+            background: #eef1f5;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e1e2a;
+            letter-spacing: 0.3px;
+            border: 1px solid #d0d7e2;
+        }
+
+        /* Proyectos (dentro de izquierda) */
+        .project-item {
+            margin-top: 0.8rem;
+        }
+        .project-item strong {
+            display: block;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .project-item .project-desc {
+            font-size: 0.9rem;
+            color: #2d3a4a;
+            margin-top: 0.2rem;
+            padding-left: 0.2rem;
+        }
+
+        /* ---------- COLUMNA DERECHA (EXPERIENCIA) ---------- */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .exp-item {
+            margin-bottom: 1.8rem;
+        }
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0b1a2b;
+        }
+
+        .exp-company {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .exp-date {
+            font-weight: 500;
+            color: #4a5a6e;
+            background: #eef1f5;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .exp-desc {
+            list-style: none;
+            margin-top: 0.5rem;
+            padding-left: 0.2rem;
+        }
+
+        .exp-desc li {
+            font-size: 0.92rem;
+            color: #2d3d4f;
+            padding: 0.2rem 0 0.2rem 1.4rem;
+            position: relative;
+        }
+
+        .exp-desc li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1e1e2a;
+            font-weight: 700;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .cv-container {
+                padding: 1.5rem;
+            }
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .contact-row {
+                gap: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+                flex-direction: column;
+                align-items: center;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .exp-date {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            .cv-container {
+                padding: 1rem;
+                border-radius: 16px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .tech-tag {
+                font-size: 0.75rem;
+                padding: 0.1rem 0.7rem;
+            }
+        }
+
+        /* ---------- EXTRAS ---------- */
+        .badge-fat {
+            display: inline-block;
+            background: #1e1e2a;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            margin-left: 0.3rem;
+            vertical-align: middle;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6b7a8f;
+            border-top: 1px solid #e2e6ec;
+            padding-top: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+
+        <!-- ========== ENCABEZADO ========== -->
+        <header class="header">
+            <h1>TOMÁS MARTELANE</h1>
+            <div class="subtitle">Estudiante de Tecnicatura en Programación</div>
+            <div class="contact-row">
+                <span><i>📞</i> +54 (351) 5162002</span>
+                <a href="mailto:tomlyozamartelane@gmail.com">
+                    <i>✉️</i> tomlyozamartelane@gmail.com
+                </a>
+                <span><i>📍</i> Córdoba, Argentina</span>
+            </div>
+        </header>
+
+        <!-- ========== CONTENIDO PRINCIPAL ========== -->
+        <div class="grid-2col">
+
+            <!-- ===== COLUMNA IZQUIERDA ===== -->
+            <aside class="left-col">
+
+                <!-- PERFIL -->
+                <section class="section">
+                    <h2 class="section-title">Perfil</h2>
+                    <p class="profile-text">
+                        Soy un joven de 19 años con interés en el desarrollo de software, desarrollo web y bases de datos.
+                        Me destaco por mi compromiso con el aprendizaje y la responsabilidad. Busco adquirir experiencia
+                        profesional aplicando los conocimientos obtenidos durante mi formación técnica.
+                    </p>
+                </section>
+
+                <!-- EDUCACIÓN -->
+                <section class="section">
+                    <h2 class="section-title">Educación</h2>
+                    <div style="margin-top: 0.2rem;">
+                        <p style="font-weight: 700; font-size: 1rem;">IPET N.º 247 "Ing. Carlos A. Cassaffousth"</p>
+                        <p style="font-weight: 500; color: #2c3e50;">Técnico en Programación (7.º año - En curso)</p>
+                        <p style="color: #4a5a6e; font-size: 0.9rem;">2020 – 2026</p>
+                        <!-- destacamos FAT y 7mo año -->
+                        <p style="margin-top: 0.4rem; background: #eef1f5; padding: 0.2rem 0.8rem; border-radius: 30px; display: inline-block; font-size: 0.8rem; font-weight: 600;">
+                            🧑‍💻 FAT · 7.º año
+                        </p>
+                    </div>
+                </section>
+
+                <!-- CONOCIMIENTOS TÉCNICOS -->
+                <section class="section">
+                    <h2 class="section-title">Conocimientos técnicos</h2>
+                    <div class="tech-list">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Oracle APEX</span>
+                        <span class="tech-tag">GitHub</span>
+                        <span class="tech-tag">Scrum</span>
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">POO</span>
+                    </div>
+                </section>
+
+                <!-- PROYECTOS (destacamos FAT) -->
+                <section class="section">
+                    <h2 class="section-title">Proyectos</h2>
+                    <div class="project-item">
+                        <strong>Proyecto Empresarial (FAT)</strong>
+                        <div class="project-desc">
+                            Desarrollo de una página web para una empresa ficticia de software.
+                        </div>
+                    </div>
+                    <div class="project-item" style="margin-top: 1.2rem;">
+                        <strong>Sistema de Gestión con Oracle APEX</strong>
+                        <div class="project-desc">
+                            Aplicación con base de datos para la administración de información.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- IDIOMAS -->
+                <section class="section" style="border-bottom: none; padding-bottom: 0;">
+                    <h2 class="section-title">Idiomas</h2>
+                    <div class="lang-item">
+                        <span class="lang-name">Español</span>
+                        <span class="lang-level">nativo</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Inglés</span>
+                        <span class="lang-level">técnico básico/intermedio</span>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- ===== COLUMNA DERECHA (EXPERIENCIA) ===== -->
+            <main class="right-col">
+
+                <section>
+                    <h2 class="section-title">Experiencia</h2>
+
+                    <!-- Experiencia 1 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Mozo de eventos</span>
+                            <span class="exp-date">2021 – 2022</span>
+                        </div>
+                        <div class="exp-company">Club Social y Deportivo</div>
+                        <ul class="exp-desc">
+                            <li>Atención y servicio a invitados en eventos sociales, incluyendo casamientos y fiestas de 15 años.</li>
+                            <li>Servicio de alimentos y bebidas, manteniendo estándares de atención y presentación.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Experiencia 2 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Promotor Comercial</span>
+                            <span class="exp-date">2023 – 2024</span>
+                        </div>
+                        <div class="exp-company">Independiente</div>
+                        <ul class="exp-desc">
+                            <li>Desarrollo de habilidades de comunicación, persuasión y orientación a resultados.</li>
+                            <li>Gestión de ventas y manejo de cobros.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Experiencia 3 (actual) -->
+                    <div class="exp-item" style="margin-bottom: 0;">
+                        <div class="exp-header">
+                            <span class="exp-title">Asesor Comercial</span>
+                            <span class="exp-date">2025 – actualidad</span>
+                        </div>
+                        <div class="exp-company">Independiente (venta de indumentaria)</div>
+                        <ul class="exp-desc">
+                            <li>Comercialización de prendas a través de redes sociales.</li>
+                            <li>Gestión integral del proceso de venta, desde el primer contacto hasta la concreción de la operación.</li>
+                            <li>Asesoramiento personalizado sobre productos, respondiendo consultas y ofreciendo alternativas.</li>
+                            <li>Coordinación de pedidos y entregas, garantizando una experiencia de compra satisfactoria.</li>
+                            <li>Desarrollo de habilidades de comunicación, negociación y fidelización de clientes.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer con recordatorio de FAT y 7mo año -->
+        <div class="footer-note">
+            ⚡ Trabajo de FAT · 7.º año · IPET N.º 247 · 2026
+        </div>
+    </div>
+</body>
+</html>
